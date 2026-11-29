@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Edit album · Louise Strawbridge</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="/admin/">← All albums</a>
+    <span class="who" id="who"></span>
+    <a id="view" href="/">View album</a>
+  </header>
+  <main>
+    <div id="msg"><p class="muted">Loading…</p></div>
+    <form id="form" hidden>
+      <h1 id="heading"></h1>
+
+      <section class="card">
+        <label>Title
+          <input name="title" required maxlength="200">
+        </label>
+        <label><span>Description <small>(a line of text under the title; optional)</small></span>
+          <textarea name="description" rows="3" maxlength="2000"></textarea>
+        </label>
+        <label><span>Position in <span id="section-name"></span> <small>(lower numbers come first)</small></span>
+          <input name="weight" type="number" min="0" step="1" inputmode="numeric">
+        </label>
+        <details class="order"><summary>Current order</summary><ol id="order"></ol></details>
+        <label class="check"><input type="checkbox" name="private"> Hide this album from the gallery lists</label>
+      </section>
+
+      <h2>Images</h2>
+      <p class="muted">Tap “Cover” to choose the picture shown for this album. The title and caption appear when someone opens an image.</p>
+      <div id="images" class="images"></div>
+
+      <div class="savebar">
+        <span id="status" class="status"></span>
+        <button type="submit" id="save">Save changes</button>
+      </div>
+    </form>
+  </main>
+  <script src="/admin/admin.js"></script>
+  <script src="/admin/edit.js"></script>
+</body>
+</html>

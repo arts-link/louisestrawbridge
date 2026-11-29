@@ -38,6 +38,8 @@ jobs:
           node-version: 22
       - name: Install Node.js dependencies
         run: npm ci
+      - name: Test the admin editor
+        run: npm test
       - name: Generate OG/social images
         run: npm run og:generate
       - name: Build with Hugo

@@ -38,9 +38,17 @@ timeZone = "America/New_York"
   isPlainText = true
   notAlternative = true
 
+# List of albums for the /admin editor (served at /admin/albums.json, behind Access).
+[outputFormats.AdminAlbums]
+  mediaType = "application/json"
+  baseName = "albums"
+  path = "admin"
+  isPlainText = true
+  notAlternative = true
+
 [outputs]
   page = ["HTML"]
-  home = ["HTML", "RSS", "LLMS"]
+  home = ["HTML", "RSS", "LLMS", "AdminAlbums"]
   section = ["HTML"]
 
 [imaging]

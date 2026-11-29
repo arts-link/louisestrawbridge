@@ -30,6 +30,7 @@
       "script",
       "section",
       "span",
+      "strong",
       "style",
       "svg",
       "textarea",
@@ -54,6 +55,7 @@
       "home-callout",
       "lazyload",
       "prose",
+      "pswp-caption-content",
       "submit-button"
     ],
     "ids": [
