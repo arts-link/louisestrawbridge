@@ -2,9 +2,23 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "louisestrawbridge",
   "compatibility_date": "2026-09-16",
+  // Tiny Worker for the /admin editor and its /api. Every other request is served
+  // straight from the static assets without invoking the Worker.
+  "main": "src/worker.mjs",
   "assets": {
     "directory": "./public",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/admin", "/admin/*", "/api/*"]
+  },
+  // Not secrets. Fill in ACCESS_TEAM_DOMAIN and ACCESS_AUD from the Cloudflare
+  // Access application (see docs/ADMIN-SETUP.md); until then the admin refuses
+  // every request. GITHUB_TOKEN is a secret: `npx wrangler secret put GITHUB_TOKEN`.
+  "vars": {
+    "GITHUB_REPO": "arts-link/louisestrawbridge",
+    "GITHUB_BRANCH": "main",
+    "ACCESS_TEAM_DOMAIN": "",
+    "ACCESS_AUD": ""
   }
 }

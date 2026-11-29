@@ -273,3 +273,23 @@ footer section {
   .home-callout img { width: 72px; height: 72px; }
   .home-callout__title { font-size: 1.15rem; }
 }
+
+/* Edit button for signed-in editors (layouts/partials/admin-edit-button.html) */
+.ls-admin-edit {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1000;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  background: #2b3f73;
+  color: #fff !important;
+  font-size: 0.9rem;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+.ls-admin-edit:hover { background: #1d2c55; }
+
+/* Lightbox captions */
+.pswp-caption-content strong { display: block; }
+.pswp-caption-content .ls-caption { display: block; opacity: 0.85; }

@@ -1,0 +1,30 @@
+{{- /* Album index for the /admin editor. Thumbnails use the exact image filter the
+       gallery already uses ("fit 600x600"), so Hugo reuses those files instead of
+       processing new ones. */ -}}
+{{- $albums := slice -}}
+{{- range site.Sections -}}
+  {{- if in (slice "collage" "sculpture" "artistsbooks") .Section -}}
+    {{- $section := . -}}
+    {{- range .Pages -}}
+      {{- if and .IsPage .File -}}
+        {{- $images := slice -}}
+        {{- range .Resources.ByType "image" -}}
+          {{- $t := .Filter (slice images.AutoOrient (images.Process "fit 600x600")) -}}
+          {{- $images = $images | append (dict "name" .Name "thumb" $t.RelPermalink) -}}
+        {{- end -}}
+        {{- $albums = $albums | append (dict
+            "section" $section.Section
+            "sectionTitle" $section.Title
+            "title" .Title
+            "url" .RelPermalink
+            "file" (printf "content/%s" (replace .File.Path "\\" "/"))
+            "weight" .Weight
+            "private" (.Params.private | default false)
+            "cover" (.Params.featured_image | default "")
+            "images" $images
+          ) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- jsonify (dict "albums" $albums) -}}

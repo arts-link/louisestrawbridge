@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Edit albums · Louise Strawbridge</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="/admin/">Edit albums</a>
+    <span class="who" id="who"></span>
+    <a href="/">View site</a>
+    <a href="/admin/logout">Sign out</a>
+  </header>
+  <main>
+    <p class="lead">Choose an album to change its title, description, cover, order, or image captions.
+      Saved changes appear on the site about 3 minutes later.</p>
+    <div id="albums"><p class="muted">Loading…</p></div>
+  </main>
+  <script src="/admin/admin.js"></script>
+  <script>
+    (async () => {
+      const box = document.getElementById("albums");
+      try {
+        const me = await Admin.whoami();
+        document.getElementById("who").textContent = me.email;
+        const { albums } = await Admin.albums();
+        box.textContent = "";
+        const sections = [];
+        for (const a of albums) {
+          let s = sections.find((x) => x.key === a.section);
+          if (!s) sections.push((s = { key: a.section, title: a.sectionTitle, albums: [] }));
+          s.albums.push(a);
+        }
+        for (const s of sections) {
+          const h = Admin.el("h2", {}, s.title);
+          const list = Admin.el("ul", { class: "album-list" });
+          for (const a of s.albums) {
+            const thumb = (a.images.find((i) => i.name === a.cover) || a.images[0] || {}).thumb;
+            list.append(Admin.el("li", {},
+              Admin.el("a", { href: "/admin/edit/?file=" + encodeURIComponent(a.file) },
+                thumb ? Admin.el("img", { src: thumb, alt: "", loading: "lazy" }) : Admin.el("span", { class: "noimg" }),
+                Admin.el("span", { class: "t" }, a.title,
+                  a.private ? Admin.el("span", { class: "badge" }, "hidden") : null,
+                  Admin.el("small", {}, a.images.length + " images")))));
+          }
+          box.append(h, list);
+        }
+      } catch (e) {
+        Admin.fail(box, e);
+      }
+    })();
+  </script>
+</body>
+</html>

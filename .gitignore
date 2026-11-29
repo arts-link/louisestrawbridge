@@ -26,3 +26,6 @@ Desktop.ini
 # Editor-specific
 .vscode/
 .idea/
+
+# Local Worker secrets (wrangler dev)
+.dev.vars

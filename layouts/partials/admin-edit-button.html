@@ -1,0 +1,21 @@
+{{- /* "Edit" button for signed-in editors. The /admin Worker sets a harmless
+       ls_admin=1 cookie after a Cloudflare Access login; this only checks for it,
+       so normal visitors cost nothing (no request, no button). Real permission is
+       checked by the Worker on every edit. */ -}}
+{{- $isAlbum := and .IsPage .File (in (slice "collage" "sculpture" "artistsbooks") .Section) -}}
+{{- $href := "/admin/" -}}
+{{- $label := "✎ Admin" -}}
+{{- if $isAlbum -}}
+  {{- $href = printf "/admin/edit/?file=%s" (urlquery (printf "content/%s" (replace .File.Path "\\" "/"))) -}}
+  {{- $label = "✎ Edit this album" -}}
+{{- end -}}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (!/(?:^|;\s*)ls_admin=1(?:;|$)/.test(document.cookie)) return;
+  var a = document.createElement("a");
+  a.className = "ls-admin-edit";
+  a.href = {{ $href }};
+  a.textContent = {{ $label }};
+  document.body.appendChild(a);
+});
+</script>
