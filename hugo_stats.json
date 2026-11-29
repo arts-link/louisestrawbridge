@@ -2,6 +2,7 @@
   "htmlElements": {
     "tags": [
       "a",
+      "aside",
       "body",
       "br",
       "button",
@@ -51,6 +52,12 @@
       "group-aria-expanded:block",
       "group-aria-expanded:hidden",
       "hidden",
+      "home-callout",
+      "home-callout__body",
+      "home-callout__cta",
+      "home-callout__label",
+      "home-callout__text",
+      "home-callout__title",
       "lazyload",
       "prose",
       "submit-button"
