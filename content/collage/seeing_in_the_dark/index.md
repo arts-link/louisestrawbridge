@@ -7,8 +7,7 @@ weight = 50
 # 
 ###############################################################################
 
-description = ""
-
+description = "Collages, most on dark handmade paper, with fragments of paper and fabric set in a horizontal band. Shown at Women's Studio Workshop, Rosendale, NY, in 2017."
 ###############################################################################
 # 
 # new content is generated as a draft to avaoid unwanted publication.

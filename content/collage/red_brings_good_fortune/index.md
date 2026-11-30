@@ -7,8 +7,7 @@ weight = 50
 # 
 ###############################################################################
 
-description = ""
-
+description = "Collages on cream handmade paper, each with a touch of red. Shown at Rosenfeld Gallery, Philadelphia, in 2011."
 ###############################################################################
 # 
 # new content is generated as a draft to avaoid unwanted publication.
