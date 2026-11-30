@@ -5,7 +5,8 @@
     "build": "npm run og:generate && hugo --gc --minify",
     "dev": "hugo server",
     "preview": "wrangler dev",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "test": "node --test test/*.test.mjs"
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",

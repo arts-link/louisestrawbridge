@@ -24,3 +24,4 @@ hgroup h1 {
 {{- if $artistImage }}{{ $personSchema = merge $personSchema (dict "image" $artistImage.Permalink) }}{{ end }}
 <script type="application/ld+json">{{ $personSchema | jsonify | safeJS }}</script>
 {{- end }}
+{{- partial "admin-edit-button.html" . }}
