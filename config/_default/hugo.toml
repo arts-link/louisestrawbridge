@@ -16,6 +16,14 @@ timeZone = "America/New_York"
   title = "Louise Strawbridge Artist Portfolio"
   description = "Louise Strawbridge is a Philadelphia artist making collage, sculpture and handmade artist's books from paper, dye and found materials."
   site = "louisestrawbridge.com"
+  # Visitor statistics (PostHog, cookieless). docs/statistics.md explains what is
+  # collected. An empty token turns statistics off entirely.
+  [params.posthog]
+    token = "phc_svrud8XeSr23vYaDzH4DhTfwt5Uym8o8tv4DR8EspbtC"
+    api_host = "https://s.louisestrawbridge.com"
+    ui_host = "https://us.posthog.com"
+    # Events from any other host are tagged site_env = "test".
+    production_host = "louisestrawbridge.com"
   [params.author]
     name = "Louise Strawbridge"
     email = "louisestrawbridge@gmail.com"

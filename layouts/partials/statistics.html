@@ -1,0 +1,40 @@
+{{- /* Visitor statistics: cookieless PostHog. What is collected and why is in
+       docs/statistics.md. An empty [params.posthog] token renders nothing. */ -}}
+{{- with site.Params.posthog -}}
+{{- if .token -}}
+{{- /* First part of the address: collage, sculpture, artistsbooks, about, contact... */ -}}
+{{- $section := index (split (strings.Trim $.RelPermalink "/") "/") 0 | default "home" -}}
+{{- $page := dict "page_section" $section -}}
+{{- if and $.IsPage $.File (in (slice "collage" "sculpture" "artistsbooks") $.Section) -}}
+  {{- $page = merge $page (dict "album" $.Title) -}}
+{{- end -}}
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+(function () {
+  var env = location.hostname === {{ .production_host }} ? "production" : "test";
+  var page = {{ $page }};
+  posthog.init({{ .token }}, {
+    api_host: {{ .api_host }},
+    ui_host: {{ .ui_host }},
+    cookieless_mode: "always",
+    person_profiles: "never",
+    persistence: "memory",
+    disable_session_recording: true,
+    autocapture: false,
+    capture_pageview: true,
+    capture_pageleave: true,
+    disable_surveys: true,
+    advanced_disable_feature_flags: true,
+    before_send: function (event) {
+      if (!event) return event;
+      event.properties = event.properties || {};
+      event.properties.site_env = env;
+      for (var k in page) if (!(k in event.properties)) event.properties[k] = page[k];
+      return event;
+    }
+  });
+})();
+</script>
+<script src="{{ "js/statistics.js" | relURL }}" defer></script>
+{{- end -}}
+{{- end -}}
