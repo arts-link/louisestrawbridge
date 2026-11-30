@@ -1,0 +1,23 @@
+{{/* Small "new work" callout on the home page, configured by [callout] in
+     content/_index.md. Renders nothing if the block or the page is missing. */}}
+{{ with .Params.callout }}
+  {{ with site.GetPage .page }}
+    {{ $p := . }}
+    {{ $images := .Resources.ByType "image" }}
+    {{ $img := $images.GetMatch (.Params.featured_image | default "*feature*") | default (index $images 0) }}
+    <aside class="home-callout">
+      <a href="{{ $p.RelPermalink }}">
+        {{ with $img }}
+          {{ $thumb := .Filter (slice images.AutoOrient (images.Process "fill 240x240 Smart")) }}
+          <img src="{{ $thumb.RelPermalink }}" width="120" height="120" alt="{{ $p.Title }}" />
+        {{ end }}
+        <span class="home-callout__body">
+          <span class="home-callout__label">{{ $.Params.callout.label | default "New work" }}</span>
+          <span class="home-callout__title">{{ $p.Title }}</span>
+          {{ with $.Params.callout.text }}<span class="home-callout__text">{{ . }}</span>{{ end }}
+          <span class="home-callout__cta">View the series &rarr;</span>
+        </span>
+      </a>
+    </aside>
+  {{ end }}
+{{ end }}
