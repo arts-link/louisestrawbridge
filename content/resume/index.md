@@ -1,5 +1,7 @@
 +++
 title = 'Resume'
+# Search and share description only (not shown on the page).
+meta_description = "Solo and group exhibitions, reviews and workshops of Philadelphia artist Louise Strawbridge, including Stanek Gallery and Women's Studio Workshop."
 layout = 'page'
 [menu.footer]
   weight = 70
