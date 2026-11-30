@@ -7,8 +7,7 @@ weight = 50
 # 
 ###############################################################################
 
-description = ""
-
+description = "Landscapes in paint and collage, each built around a horizon line. Shown at the Hill School, Middleburg, Virginia, in 2015."
 ###############################################################################
 # 
 # new content is generated as a draft to avaoid unwanted publication.
