@@ -11,6 +11,7 @@ hgroup h1 {
 {{- $personSchema := dict
   "@context" "https://schema.org"
   "@type" "Person"
+  "@id" (absURL "/#person")
   "name" site.Params.author.name
   "url" (absURL "/")
   "jobTitle" "Visual Artist"
@@ -21,7 +22,8 @@ hgroup h1 {
     "https://www.inquirer.com/news/philadelphia/broad-street-ministry-mending-clothing-repair-unhoused-homeless-20231218.html"
   )
 }}
-{{- if $artistImage }}{{ $personSchema = merge $personSchema (dict "image" $artistImage.Permalink) }}{{ end }}
+{{- with $artistImage }}{{ $personSchema = merge $personSchema (dict "image" (.Filter (slice images.AutoOrient (images.Process "resize 1200x jpg q82"))).Permalink) }}{{ end }}
 <script type="application/ld+json">{{ $personSchema | jsonify | safeJS }}</script>
 {{- end }}
+{{- partial "gallery-schema.html" . }}
 {{- partial "admin-edit-button.html" . }}

@@ -2,6 +2,8 @@
 date = '2025-05-05T13:06:05-08:00'
 # draft = true
 title = 'Thank You'
+# Contact-form confirmation: keep out of search and the sitemap.
+private = true
 +++
 
 ## Thank You For Contacting Me

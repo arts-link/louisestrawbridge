@@ -2,3 +2,18 @@
   Content-Type: text/plain; charset=utf-8
 /robots.txt
   Content-Type: text/plain; charset=utf-8
+
+# Fingerprinted by Hugo (hash in the filename): safe to cache for a year.
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+# Versioned by name (myunderwood-v2.*): bump the name when the font changes.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Share cards are regenerated under the same names on each deploy.
+/generated/*
+  Cache-Control: public, max-age=604800
+/images/*
+  Cache-Control: public, max-age=604800
