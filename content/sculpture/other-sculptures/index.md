@@ -7,8 +7,7 @@ weight = 50
 # 
 ###############################################################################
 
-description = ""
-
+description = "A hanging sculpture of folded, painted paper shapes on wire."
 ###############################################################################
 # 
 # new content is generated as a draft to avaoid unwanted publication.
