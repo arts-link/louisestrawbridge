@@ -3,8 +3,10 @@
 {{ $image := resources.Get $imgSrc }}
 
 {{ if $image }}
+  {{/* Shown at most 512px wide (custom.css), so 1024px covers 2x screens. */}}
+  {{ $img := $image.Filter (slice images.AutoOrient (images.Process "resize 1024x webp q82")) }}
   <figure class="artist-image">
-    <img src="{{ $image.RelPermalink }}" 
+    <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}"
          alt="{{ $imgTitle }}">
   </figure>
 {{ else }}
