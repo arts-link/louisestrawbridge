@@ -1,11 +1,13 @@
 
 {{ $description := "" }}
-{{ with .Description }}
-  {{ $description = . }}
-{{ else }}
-  {{ if .IsPage }}
-    {{ $description = .Summary }}
-  {{ end }}
+{{/* meta_description: a search/share description that isn't shown on the page
+     (the theme shows `description` under the page heading). */}}
+{{ if .Params.meta_description }}
+  {{ $description = .Params.meta_description }}
+{{ else if .Description }}
+  {{ $description = .Description }}
+{{ else if .IsPage }}
+  {{ $description = .Summary }}
 {{ end }}
 {{/* Pages with no description and no text (most albums) use the site's existing
      tagline, as the theme's tag did, rather than an empty tag. */}}

@@ -1,5 +1,5 @@
 +++
-title = "STREET TALK"
+title = "Street Talk: Sidewalk Finds"
 weight = 50
-description = "Sidewalk Finds"
+description = "A stab-bound book with a grey handmade-paper cover; each page holds a single dated found object."
 +++

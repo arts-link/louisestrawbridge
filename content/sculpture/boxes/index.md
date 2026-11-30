@@ -7,8 +7,7 @@ weight = 50
 # 
 ###############################################################################
 
-description = ""
-
+description = "Assemblages in old wooden boxes and drawers, alongside box forms made of paper."
 ###############################################################################
 # 
 # new content is generated as a draft to avaoid unwanted publication.

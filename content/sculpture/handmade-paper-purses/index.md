@@ -7,8 +7,7 @@ weight = 50
 # 
 ###############################################################################
 
-description = ""
-
+description = "Small purses made from dyed handmade paper, closed with stitching, buttons and cord."
 ###############################################################################
 # 
 # new content is generated as a draft to avaoid unwanted publication.

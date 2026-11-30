@@ -1,5 +1,7 @@
 +++
-title = '< About'
+title = 'About'
+# Search and share description only (not shown on the page).
+meta_description = "Louise Strawbridge, a Philadelphia artist working in collage, sculpture and artist's books. Her work is in the Zhengzhou Art Museum's permanent collection."
 weight = 20
 layout = 'page'
 [menu.main]

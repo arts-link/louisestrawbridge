@@ -14,7 +14,7 @@ timeZone = "America/New_York"
 
 [params]
   title = "Louise Strawbridge Artist Portfolio"
-  description = "The work of Louise Strawbridge"
+  description = "Louise Strawbridge is a Philadelphia artist making collage, sculpture and handmade artist's books from paper, dye and found materials."
   site = "louisestrawbridge.com"
   [params.author]
     name = "Louise Strawbridge"

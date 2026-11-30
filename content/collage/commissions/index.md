@@ -8,8 +8,7 @@ weight = 100
 # 
 ###############################################################################
 
-description = ""
-
+description = "Collages made on commission."
 ###############################################################################
 # 
 # new content is generated as a draft to avaoid unwanted publication.

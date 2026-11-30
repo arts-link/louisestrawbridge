@@ -7,8 +7,7 @@ weight = 50
 # 
 ###############################################################################
 
-description = ""
-
+description = "Tall, narrow wall pieces in paper wrapped with thread, wire and mesh."
 ###############################################################################
 # 
 # new content is generated as a draft to avaoid unwanted publication.

@@ -7,8 +7,7 @@ weight = 50
 # 
 ###############################################################################
 
-description = ""
-
+description = "Life-size figures on dress forms, built from handmade paper and printed text."
 ###############################################################################
 # 
 # new content is generated as a draft to avaoid unwanted publication.
