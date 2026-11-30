@@ -7,7 +7,7 @@ weight = 40
 # 
 ###############################################################################
 
-description = "Handmade papers dyed with indigo, 2026."
+description = "A 2026 series of framed collages in handmade paper dyed with indigo, layered with stitching, thread and torn-paper fragments."
 featured_image = "indigo-2026-01.jpg"
 
 ###############################################################################
