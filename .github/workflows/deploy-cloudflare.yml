@@ -32,6 +32,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           submodules: recursive
+          fetch-depth: 0 # full history for enableGitInfo (sitemap lastmod)
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:

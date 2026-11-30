@@ -5,9 +5,12 @@
 {{ else }}
   {{ if .IsPage }}
     {{ $description = .Summary }}
-  {{ else }}
-    {{ with .Site.Params.description }}{{ $description = . }}{{ end }}
   {{ end }}
+{{ end }}
+{{/* Pages with no description and no text (most albums) use the site's existing
+     tagline, as the theme's tag did, rather than an empty tag. */}}
+{{ if not (trim (string $description) " \n") }}
+  {{ with .Site.Params.description }}{{ $description = . }}{{ end }}
 {{ end }}
 <meta name="description" content="{{ $description }}" />
 {{- partial "common-partials/opengraph/opengraph.html" . -}}

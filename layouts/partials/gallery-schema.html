@@ -1,0 +1,20 @@
+{{- /* ImageGallery JSON-LD for album pages. States only what the page already
+       shows: the album title, its description if it has one, its URL, and its
+       images (the 1600px versions the lightbox uses). */ -}}
+{{- if and .IsPage .File (in (slice "collage" "sculpture" "artistsbooks") .Section) -}}
+  {{- $images := slice -}}
+  {{- range where (.Resources.ByType "image") "Params.hidden" "ne" true -}}
+    {{- $full := .Filter (slice images.AutoOrient (images.Process "fit 1600x1600")) -}}
+    {{- $images = $images | append (dict "@type" "ImageObject" "contentUrl" $full.Permalink "width" $full.Width "height" $full.Height) -}}
+  {{- end -}}
+  {{- $schema := dict
+    "@context" "https://schema.org"
+    "@type" "ImageGallery"
+    "name" .Title
+    "url" .Permalink
+    "creator" (dict "@id" (absURL "/#person"))
+    "image" $images
+  -}}
+  {{- with .Description }}{{ $schema = merge $schema (dict "description" .) }}{{ end }}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+{{- end -}}
