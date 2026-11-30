@@ -1,6 +1,5 @@
 {{ define "main" }}
   {{ partial "title.html" . }}
-  {{ partial "home-callout.html" . }}
   {{ partial "categories.html" }}
   {{ partial "featured.html" . }}
   <section class="galleries">
@@ -8,4 +7,5 @@
       {{ partial "album-card.html" . }}
     {{ end }}
   </section>
+  {{ partial "home-callout.html" . }}
 {{ end }}
