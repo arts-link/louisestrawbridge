@@ -57,3 +57,21 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: deploy
+      - name: Mark the deploy in PostHog
+        if: ${{ success() }}
+        env:
+          POSTHOG_CI_API_KEY: ${{ secrets.POSTHOG_CI_API_KEY }}
+          POSTHOG_PROJECT_ID: "777590"
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          if [ -z "$POSTHOG_CI_API_KEY" ]; then
+            echo "POSTHOG_CI_API_KEY not set; skipping the PostHog deploy marker."
+            exit 0
+          fi
+          title="Deploy: $(printf '%s' "${COMMIT_MESSAGE:-$GITHUB_SHA}" | head -n1 | cut -c1-120)"
+          jq -n --arg content "$title" --arg date "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            '{content: $content, date_marker: $date, scope: "project"}' > annotation.json
+          curl -fsS -X POST "https://us.posthog.com/api/projects/$POSTHOG_PROJECT_ID/annotations/" \
+            -H "Authorization: Bearer $POSTHOG_CI_API_KEY" -H "Content-Type: application/json" \
+            --data @annotation.json > /dev/null \
+            || echo "::warning::Could not add the PostHog deploy marker."
