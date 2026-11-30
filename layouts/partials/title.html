@@ -1,0 +1,11 @@
+{{- /* Site copy of the theme's title.html: an optional display_title replaces
+       the heading text only (not the <title>, search or share cards). Used on
+       About, where "<" draws the typewriter icon in the site font. */ -}}
+{{ if .Title }}
+  <hgroup>
+    <h1>{{ .Params.display_title | default .Title }}</h1>
+    {{ with .Params.Description }}
+      <p>{{ . | markdownify }}</p>
+    {{ end }}
+  </hgroup>
+{{ end }}

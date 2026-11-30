@@ -1,10 +1,13 @@
 +++
 title = 'About'
+# Heading shown on the page; "<" draws the typewriter icon in the site font.
+display_title = '< About'
 # Search and share description only (not shown on the page).
 meta_description = "Louise Strawbridge, a Philadelphia artist working in collage, sculpture and artist's books. Her work is in the Zhengzhou Art Museum's permanent collection."
 weight = 20
 layout = 'page'
 [menu.main]
+  name = "< About" # "<" is the typewriter icon in the site font
   weight = 20
 [menu.footer]
   name = "About"
