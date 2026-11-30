@@ -7,8 +7,7 @@ weight = 50
 # 
 ###############################################################################
 
-description = ""
-
+description = "Bowls and baskets made of paper and found materials, some with branch handles."
 ###############################################################################
 # 
 # new content is generated as a draft to avaoid unwanted publication.
