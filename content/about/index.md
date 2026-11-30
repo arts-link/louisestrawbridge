@@ -1,5 +1,5 @@
 +++
-title = '< About'
+title = 'About'
 weight = 20
 layout = 'page'
 [menu.main]
