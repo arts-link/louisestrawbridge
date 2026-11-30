@@ -7,8 +7,9 @@ weight = 50
 # 
 ###############################################################################
 
-description = "Hanging collages of translucent paper, fabric and thread."
-
+description = ""
+# Search and share description only (not shown on the page).
+meta_description = "Hanging collages of translucent paper, fabric and thread."
 ###############################################################################
 # 
 # new content is generated as a draft to avaoid unwanted publication.

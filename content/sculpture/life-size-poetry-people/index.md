@@ -7,7 +7,9 @@ weight = 50
 # 
 ###############################################################################
 
-description = "Life-size figures on dress forms, built from handmade paper and printed text."
+description = ""
+# Search and share description only (not shown on the page).
+meta_description = "Life-size figures on dress forms, built from handmade paper and printed text."
 ###############################################################################
 # 
 # new content is generated as a draft to avaoid unwanted publication.

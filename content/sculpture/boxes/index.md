@@ -7,7 +7,9 @@ weight = 50
 # 
 ###############################################################################
 
-description = "Assemblages in old wooden boxes and drawers, alongside box forms made of paper."
+description = ""
+# Search and share description only (not shown on the page).
+meta_description = "Assemblages in old wooden boxes and drawers, alongside box forms made of paper."
 ###############################################################################
 # 
 # new content is generated as a draft to avaoid unwanted publication.

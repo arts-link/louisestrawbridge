@@ -7,8 +7,9 @@ weight = 50
 # 
 ###############################################################################
 
-description = "Translucent box and cube forms in paper, wax and found materials."
-
+description = ""
+# Search and share description only (not shown on the page).
+meta_description = "Translucent box and cube forms in paper, wax and found materials."
 ###############################################################################
 # 
 # new content is generated as a draft to avaoid unwanted publication.

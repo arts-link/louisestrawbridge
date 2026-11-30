@@ -7,7 +7,9 @@ weight = 50
 # 
 ###############################################################################
 
-description = "Tall, narrow wall pieces in paper wrapped with thread, wire and mesh."
+description = ""
+# Search and share description only (not shown on the page).
+meta_description = "Tall, narrow wall pieces in paper wrapped with thread, wire and mesh."
 ###############################################################################
 # 
 # new content is generated as a draft to avaoid unwanted publication.

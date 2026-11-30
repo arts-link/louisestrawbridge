@@ -7,7 +7,9 @@ weight = 50
 # 
 ###############################################################################
 
-description = "Life-size papier-mâché hands, some covered in printed paper and handwriting, mounted on old bricks and stands."
+description = ""
+# Search and share description only (not shown on the page).
+meta_description = "Life-size papier-mâché hands, some covered in printed paper and handwriting, mounted on old bricks and stands."
 ###############################################################################
 # 
 # new content is generated as a draft to avaoid unwanted publication.

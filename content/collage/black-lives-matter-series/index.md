@@ -7,7 +7,9 @@ weight = 50
 # 
 ###############################################################################
 
-description = "Ten collages in black, grey and white on handmade paper, marked with painted lines, circles and torn edges."
+description = ""
+# Search and share description only (not shown on the page).
+meta_description = "Ten collages in black, grey and white on handmade paper, marked with painted lines, circles and torn edges."
 ###############################################################################
 # 
 # new content is generated as a draft to avaoid unwanted publication.

@@ -7,7 +7,9 @@ weight = 50
 # 
 ###############################################################################
 
-description = "Bowls and baskets made of paper and found materials, some with branch handles."
+description = ""
+# Search and share description only (not shown on the page).
+meta_description = "Bowls and baskets made of paper and found materials, some with branch handles."
 ###############################################################################
 # 
 # new content is generated as a draft to avaoid unwanted publication.

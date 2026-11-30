@@ -6,7 +6,9 @@ weight = 50
 # submenu = ""
 
 # add a description to have a line of text below the signature header
-description = "An accordion-fold book in white handmade paper with an indigo corner, holding small found fragments of paper."
+description = ""
+# Search and share description only (not shown on the page).
+meta_description = "An accordion-fold book in white handmade paper with an indigo corner, holding small found fragments of paper."
 # new content is generated as a draft to avaoid unwanted publication.
 # remove the line draft = true to publish
 +++

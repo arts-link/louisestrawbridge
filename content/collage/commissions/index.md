@@ -8,7 +8,9 @@ weight = 100
 # 
 ###############################################################################
 
-description = "Collages made on commission."
+description = ""
+# Search and share description only (not shown on the page).
+meta_description = "Collages made on commission."
 ###############################################################################
 # 
 # new content is generated as a draft to avaoid unwanted publication.
