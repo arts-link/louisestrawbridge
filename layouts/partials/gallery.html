@@ -38,13 +38,12 @@
         <figure style="background-color: {{ $color }}; aspect-ratio: {{ $thumbnail.Width }} / {{ $thumbnail.Height }}">
           <img class="lazyload" width="{{ $thumbnail.Width }}" height="{{ $thumbnail.Height }}" data-src="{{ $thumbnail.RelPermalink }}" alt="{{ .Title }}" />
         </figure>
-        {{- /* Lightbox caption: title and caption from the album's [[resources]] (set in /admin). */}}
+        {{- /* Lightbox caption. With only a title (today's albums) this renders exactly
+               the text the theme already shows (the image alt), unstyled. A caption
+               set in /admin adds a second line. */}}
         {{- $caption := $image.Params.caption }}
-        {{- if or .Title $caption }}
-          <div class="pswp-caption-content" hidden>
-            {{- with .Title }}<strong>{{ . }}</strong>{{ end }}
-            {{- with $caption }}<span class="ls-caption">{{ . }}</span>{{ end -}}
-          </div>
+        {{- if $caption }}
+          <div class="pswp-caption-content" hidden>{{ with .Title }}{{ . }}{{ end }}<span class="ls-caption">{{ $caption }}</span></div>
         {{- end }}
         <meta itemprop="contentUrl" content="{{ if $publishResources }}{{ $image.RelPermalink }}{{ else }}{{ $full.RelPermalink }}{{ end }}" />
         {{ with site.Params.Author }}
