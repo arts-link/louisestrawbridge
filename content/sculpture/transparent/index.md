@@ -7,7 +7,7 @@ weight = 50
 # 
 ###############################################################################
 
-description = ""
+description = "Translucent box and cube forms in paper, wax and found materials."
 
 ###############################################################################
 # 
