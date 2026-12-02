@@ -20,6 +20,6 @@ featured_image = "indigo-2026-01.jpg"
 # 
 ###############################################################################
 
-draft = true # taken down 2026-11-30: several photos are upside down or sideways
+# draft = true # taken down 2026-11-30: several photos are upside down or sideways
 
 +++
