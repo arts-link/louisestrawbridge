@@ -1,6 +1,7 @@
 <section class="gallery">
   <div id="gallery" style="visibility: hidden; height: 1px; overflow: hidden">
     {{ $images := slice }}
+    {{ $albumTitle := .Title }}
     {{ range $image := where (.Resources.ByType "image") "Params.hidden" "ne" true }}
       {{ $title := "" }}
       {{ $date := "" }}
@@ -14,6 +15,11 @@
       {{ if ne $image.Title $image.Name }}
         {{/* Title from front matter */}}
         {{ $title = $image.Title }}
+      {{ end }}
+      {{ if not $title }}
+        {{/* No title in the file or front matter (e.g. photos pulled from Google
+             Photos): fall back to the album name, as the older albums' files carry. */}}
+        {{ $title = $albumTitle }}
       {{ end }}
       {{ if $image.Params.Date }}
         {{/* Date from front matter */}}
