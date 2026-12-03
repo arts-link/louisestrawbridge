@@ -5,6 +5,10 @@
   // Tiny Worker for the /admin editor and its /api. Every other request is served
   // straight from the static assets without invoking the Worker.
   "main": "src/worker.mjs",
+  // Pull requests upload a preview version (not deployed) at a pr-<number>
+  // preview URL on workers.dev; see .github/workflows/preview-cloudflare.yml.
+  // The admin still checks the Access token itself, so it refuses requests there.
+  "preview_urls": true,
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
